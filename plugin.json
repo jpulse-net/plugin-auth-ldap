@@ -1,0 +1,301 @@
+{
+    "name": "auth-ldap",
+    "npmPackage": "@jpulse-net/plugin-auth-ldap",
+    "version": "1.0.0",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><circle cx=\"12\" cy=\"12\" r=\"3\" /><path d=\"M16 19a4 4 0 0 0-8 0\" /></svg>",
+    "summary": "LDAP and Active Directory login (OpenLDAP, Microsoft AD)",
+    "description": "<p>Lets users sign in with their LDAP or Active Directory username and password on the normal jPulse login form.</p><ul><li><strong>OpenLDAP and Active Directory presets:</strong> search filter and attribute mapping filled in</li><li><strong>Secure by default:</strong> LDAPS or StartTLS with certificate verification</li><li><strong>Directory is the authority:</strong> users disabled or removed in the directory can no longer sign in</li><li><strong>Composes with MFA:</strong> auth-mfa's TOTP step runs after the directory login</li></ul>",
+    "author": "jPulse Team <team@jpulse.net>",
+    "jpulseVersion": ">=2.0.11",
+    "autoEnable": false,
+    "dependencies": {
+        "npm": {},
+        "plugins": {}
+    },
+    "config": {
+        "schema": [
+            {
+                "type": "help",
+                "tab": "Directory",
+                "content": "<p>Users sign in on the normal jPulse login form with their directory username and password. The directory decides who may sign in. See the auth-ldap admin guide for presets, TLS, group filters, and break-glass.</p>"
+            },
+            {
+                "id": "preset",
+                "label": "Directory type",
+                "type": "select",
+                "default": "active-directory",
+                "tab": "Directory",
+                "options": [
+                    { "value": "active-directory", "label": "Active Directory" },
+                    { "value": "openldap", "label": "OpenLDAP" },
+                    { "value": "custom", "label": "Custom" }
+                ],
+                "help": "Blank attribute fields use this preset. Custom starts from the OpenLDAP values."
+            },
+            {
+                "id": "urls",
+                "label": "Server URLs",
+                "type": "text",
+                "default": "",
+                "tab": "Directory",
+                "placeholder": "ldaps://dc1.corp.example.com:636",
+                "help": "One or more ldap:// or ldaps:// URLs, comma-separated. Tried in order when a connection fails."
+            },
+            {
+                "id": "startTls",
+                "label": "StartTLS",
+                "type": "boolean",
+                "default": false,
+                "tab": "Directory",
+                "help": "Upgrade an ldap:// URL with StartTLS before any bind."
+            },
+            {
+                "id": "allowInsecure",
+                "label": "Allow insecure LDAP",
+                "type": "boolean",
+                "default": false,
+                "tab": "Directory",
+                "help": "Allow ldap:// without StartTLS. Passwords cross the network in clear text. Dev and test only."
+            },
+            {
+                "id": "verifyCertificate",
+                "label": "Verify certificate",
+                "type": "boolean",
+                "default": true,
+                "tab": "Directory",
+                "help": "Turn off only to test a self-signed certificate."
+            },
+            {
+                "id": "caCertificate",
+                "label": "CA certificate (PEM)",
+                "type": "textarea",
+                "default": "",
+                "rows": 6,
+                "tab": "Directory",
+                "help": "Optional PEM. Blank uses the system CA store."
+            },
+            {
+                "id": "bindDn",
+                "label": "Service account DN",
+                "type": "text",
+                "default": "",
+                "tab": "Directory",
+                "placeholder": "CN=jpulse,OU=Service,DC=corp,DC=example,DC=com",
+                "help": "Used to search. Blank means an anonymous search."
+            },
+            {
+                "id": "bindPassword",
+                "label": "Service account password",
+                "type": "password",
+                "default": "",
+                "tab": "Directory",
+                "help": "Encrypted at rest. Reveal on this form shows the encrypted value, not the password."
+            },
+            {
+                "id": "connectTimeoutMs",
+                "label": "Connect timeout (ms)",
+                "type": "number",
+                "default": 5000,
+                "min": 1000,
+                "max": 60000,
+                "tab": "Directory"
+            },
+            {
+                "id": "timeoutMs",
+                "label": "Operation timeout (ms)",
+                "type": "number",
+                "default": 5000,
+                "min": 1000,
+                "max": 60000,
+                "tab": "Directory"
+            },
+            {
+                "id": "testConnection",
+                "label": "Test connection",
+                "type": "button",
+                "tab": "Directory",
+                "callback": "jPulse.plugins.authLdap.testConnection",
+                "help": "Uses the saved config. Save first, then test. Optional username and password."
+            },
+            {
+                "type": "help",
+                "tab": "Users",
+                "content": "<p>The search filter is who may sign in. It must contain <code>{{username}}</code>. On Active Directory a group check looks like <code>(&amp;(sAMAccountName={{username}})(memberOf=CN=jpulse-users,OU=Groups,DC=corp,DC=example,DC=com))</code>. Nested groups use <code>memberOf:1.2.840.113556.1.4.1941:=</code>. OpenLDAP needs the memberOf overlay.</p>"
+            },
+            {
+                "id": "searchBase",
+                "label": "Search base",
+                "type": "text",
+                "default": "",
+                "tab": "Users",
+                "placeholder": "DC=corp,DC=example,DC=com",
+                "help": "Required before the plugin will try a login."
+            },
+            {
+                "id": "searchFilter",
+                "label": "Search filter",
+                "type": "text",
+                "default": "",
+                "tab": "Users",
+                "help": "Blank uses the preset. Must contain {{username}}. OpenLDAP: (|(uid={{username}})(mail={{username}})). AD matches sAMAccountName, userPrincipalName, and mail."
+            },
+            {
+                "id": "loginAttribute",
+                "label": "Login attribute",
+                "type": "text",
+                "default": "",
+                "tab": "Users",
+                "help": "Becomes the jPulse username. AD sAMAccountName, OpenLDAP uid. Blank uses the preset."
+            },
+            {
+                "id": "idAttribute",
+                "label": "Stable ID attribute",
+                "type": "text",
+                "default": "",
+                "tab": "Users",
+                "help": "Link key. AD objectGUID, OpenLDAP entryUUID."
+            },
+            {
+                "id": "idAttributeFormat",
+                "label": "Stable ID format",
+                "type": "select",
+                "default": "auto",
+                "tab": "Users",
+                "options": [
+                    { "value": "auto", "label": "Auto (objectGUID is a GUID, anything else is text)" },
+                    { "value": "string", "label": "String" },
+                    { "value": "guid", "label": "GUID (16-byte binary)" },
+                    { "value": "hex", "label": "Hex" }
+                ]
+            },
+            {
+                "id": "emailAttribute",
+                "label": "Email attribute",
+                "type": "text",
+                "default": "",
+                "tab": "Users",
+                "help": "Blank uses mail."
+            },
+            {
+                "id": "firstNameAttribute",
+                "label": "First name attribute",
+                "type": "text",
+                "default": "",
+                "tab": "Users",
+                "help": "Blank uses givenName."
+            },
+            {
+                "id": "lastNameAttribute",
+                "label": "Last name attribute",
+                "type": "text",
+                "default": "",
+                "tab": "Users",
+                "help": "Blank uses sn."
+            },
+            {
+                "id": "displayNameAttribute",
+                "label": "Display name attribute",
+                "type": "text",
+                "default": "",
+                "tab": "Users",
+                "help": "Used when a name is missing. AD displayName, OpenLDAP cn."
+            },
+            {
+                "id": "loginLabel",
+                "label": "Login form label",
+                "type": "text",
+                "default": "Company account",
+                "tab": "Users",
+                "help": "Shown under the password form. One language in v1."
+            },
+            {
+                "type": "help",
+                "tab": "Accounts",
+                "content": "<p>link-existing waits for an admin to create the jPulse user. jit-create makes the account on first successful directory login. Give break-glass admins names and emails that are not directory identities.</p>"
+            },
+            {
+                "id": "linkingStrategy",
+                "label": "Linking strategy",
+                "type": "select",
+                "default": "link-existing",
+                "tab": "Accounts",
+                "options": [
+                    { "value": "link-existing", "label": "Link an existing jPulse account" },
+                    { "value": "jit-create", "label": "Create the jPulse account on first login" }
+                ]
+            },
+            {
+                "id": "linkByUsername",
+                "label": "Link by username",
+                "type": "select",
+                "default": "when-signup-disabled",
+                "tab": "Accounts",
+                "options": [
+                    { "value": "when-signup-disabled", "label": "Only while public signup is off" },
+                    { "value": "always", "label": "Always (warning if signup is open)" },
+                    { "value": "never", "label": "Never" }
+                ],
+                "help": "Compares the normalized directory login name to the jPulse username."
+            },
+            {
+                "id": "jitDefaultRoles",
+                "label": "Roles for new accounts",
+                "type": "multiselect",
+                "default": ["user"],
+                "tab": "Accounts",
+                "loadOptions": "authLdap.loadRoleOptions",
+                "help": "Admin roles are not offered and are stripped on the server."
+            },
+            {
+                "id": "jitDefaultStatus",
+                "label": "Status for new accounts",
+                "type": "select",
+                "default": "active",
+                "tab": "Accounts",
+                "options": [
+                    { "value": "active", "label": "Active" },
+                    { "value": "pending", "label": "Pending" }
+                ]
+            },
+            {
+                "id": "syncProfileOnLogin",
+                "label": "Update name and email on login",
+                "type": "boolean",
+                "default": true,
+                "tab": "Accounts"
+            },
+            {
+                "id": "linkAdminAccounts",
+                "label": "Allow linking admin accounts",
+                "type": "boolean",
+                "default": false,
+                "tab": "Accounts",
+                "help": "Off: an unlinked local admin keeps the login, and admin accounts are not auto-linked."
+            },
+            {
+                "type": "help",
+                "tab": "Security",
+                "content": "<p>Failed directory passwords are counted per username before Active Directory's own lockout. Keep at least one local admin, set local login to admins only, and use <code>/auth/login.shtml?localFallback=1</code> if the directory is down. If that admin was linked to the directory, clear <code>passwordManagedBy</code> in the database before the local password will work.</p>"
+            },
+            {
+                "id": "maxFailedAttempts",
+                "label": "Failed attempts before pause",
+                "type": "number",
+                "default": 5,
+                "min": 1,
+                "max": 100,
+                "tab": "Security",
+                "help": "Set this below the directory lockout threshold."
+            },
+            {
+                "id": "failureWindowMinutes",
+                "label": "Failure window (minutes)",
+                "type": "number",
+                "default": 15,
+                "min": 1,
+                "max": 1440,
+                "tab": "Security"
+            }
+        ]
+    }
+}

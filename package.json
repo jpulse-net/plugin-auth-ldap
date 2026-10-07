@@ -1,0 +1,35 @@
+{
+    "name": "@jpulse-net/plugin-auth-ldap",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "LDAP and Active Directory login plugin for jPulse Framework",
+    "keywords": [
+        "jpulse",
+        "jpulse-plugin",
+        "ldap",
+        "active-directory",
+        "authentication"
+    ],
+    "author": "jPulse Team <team@jpulse.net>",
+    "license": "BSL-1.1",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jpulse-net/plugin-auth-ldap.git"
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com",
+        "access": "public"
+    },
+    "main": "webapp/controller/ldapAuth.js",
+    "files": [
+        "plugin.json",
+        "webapp/",
+        "docs/",
+        "README.md"
+    ],
+    "dependencies": {},
+    "scripts": {
+        "test": "npx jest plugins/auth-ldap/webapp/tests/unit --runInBand",
+        "copy-vendor-ldapts": "node bin/copy-vendor-ldapts.js"
+    }
+}
