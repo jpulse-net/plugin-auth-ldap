@@ -3,12 +3,12 @@
  * @tagline         Delegate Jest to the parent jPulse framework checkout
  * @description     Unit tests need that repo's Babel transform, globalSetup, and .jpulse/app.json
  * @file            plugins/auth-ldap/jest.config.cjs
- * @version         1.0.0
- * @release         2026-10-07
+ * @version         1.0.1
+ * @release         2026-12-14
  * @repository      https://github.com/jpulse-net/plugin-auth-ldap
  * @author          jPulse Team, https://jpulse.net
  * @copyright       2026 Peter Thoeny, https://twiki.org & https://github.com/peterthoeny/
- * @license         BSL 1.1
+ * @license         BUSL-1.1
  * @genai           40%, Cursor 3.21, Grok 4.7
  */
 

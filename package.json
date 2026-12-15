@@ -1,6 +1,6 @@
 {
     "name": "@jpulse-net/plugin-auth-ldap",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "type": "module",
     "description": "LDAP and Active Directory login plugin for jPulse Framework",
     "keywords": [
@@ -11,7 +11,7 @@
         "authentication"
     ],
     "author": "jPulse Team <team@jpulse.net>",
-    "license": "BSL-1.1",
+    "license": "BUSL-1.1",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/jpulse-net/plugin-auth-ldap.git"

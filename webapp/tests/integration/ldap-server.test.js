@@ -3,12 +3,12 @@
  * @description     Runs only when LDAP_TEST_URL, LDAP_TEST_BIND_DN, LDAP_TEST_BIND_PASSWORD,
  *                  LDAP_TEST_BASE, LDAP_TEST_USER, and LDAP_TEST_PASSWORD are set.
  * @file            plugins/auth-ldap/webapp/tests/integration/ldap-server.test.js
- * @version         1.0.0
- * @release         2026-10-07
+ * @version         1.0.1
+ * @release         2026-12-14
  * @repository      https://github.com/jpulse-net/plugin-auth-ldap
  * @author          jPulse Team, https://jpulse.net
  * @copyright       2026 Peter Thoeny, https://twiki.org & https://github.com/peterthoeny/
- * @license         BSL 1.1
+ * @license         BUSL-1.1
  * @genai           70%, Cursor 3.21, Grok 4.7
  */
 

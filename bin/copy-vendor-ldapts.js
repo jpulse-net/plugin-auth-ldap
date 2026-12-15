@@ -3,12 +3,12 @@
  * @tagline         Copy a pinned LDAPts build into webapp/vendor/ldapts
  * @description     Downloads the npm tarball, checks dist.integrity, and writes index.mjs, LICENSE, and VERSION
  * @file            plugins/auth-ldap/bin/copy-vendor-ldapts.js
- * @version         1.0.0
- * @release         2026-10-07
+ * @version         1.0.1
+ * @release         2026-12-14
  * @repository      https://github.com/jpulse-net/plugin-auth-ldap
  * @author          jPulse Team, https://jpulse.net
  * @copyright       2026 Peter Thoeny, https://twiki.org & https://github.com/peterthoeny/
- * @license         BSL 1.1
+ * @license         BUSL-1.1
  * @genai           40%, Cursor 3.21, Grok 4.7
  */
 

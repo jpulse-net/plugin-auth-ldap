@@ -3,12 +3,12 @@
  * @tagline         Directory login, provider label, config save, and test connection
  * @description     onAuthBeforeLogin, credentials provider, encrypted bind password, admin test
  * @file            plugins/auth-ldap/webapp/controller/ldapAuth.js
- * @version         1.0.0
- * @release         2026-10-07
+ * @version         1.0.1
+ * @release         2026-12-14
  * @repository      https://github.com/jpulse-net/plugin-auth-ldap
  * @author          jPulse Team, https://jpulse.net
  * @copyright       2026 Peter Thoeny, https://twiki.org & https://github.com/peterthoeny/
- * @license         BSL 1.1
+ * @license         BUSL-1.1
  * @genai           70%, Cursor 3.21, Grok 4.7
  */
 

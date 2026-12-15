@@ -3,12 +3,12 @@
  * @tagline         OpenLDAP and Active Directory defaults, username and identifier normalization
  * @description     Preset attribute maps and the pure helpers the login path and admin validation share
  * @file            plugins/auth-ldap/webapp/utils/directoryPresets.js
- * @version         1.0.0
- * @release         2026-10-07
+ * @version         1.0.1
+ * @release         2026-12-14
  * @repository      https://github.com/jpulse-net/plugin-auth-ldap
  * @author          jPulse Team, https://jpulse.net
  * @copyright       2026 Peter Thoeny, https://twiki.org & https://github.com/peterthoeny/
- * @license         BSL 1.1
+ * @license         BUSL-1.1
  * @genai           70%, Cursor 3.21, Grok 4.7
  */
 

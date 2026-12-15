@@ -1,4 +1,4 @@
-# jPulse Framework / Plugins / Auth-LDAP / User Documentation v1.0.0
+# jPulse Framework / Plugins / Auth-LDAP / User Documentation v1.0.1
 
 People type their LDAP or Active Directory username and password on the normal jPulse login form. A user who is disabled or removed in the directory can no longer sign in, including with an old jPulse password.
 
@@ -92,4 +92,5 @@ Then sign in with `?localFallback=1` and set a new password. Leave `passwordMana
 
 ## Plugin releases
 
+- **1.0.1, W-293, 2026-12-14 - License: canonical BUSL 1.1**: The plugin ships its own LICENSE file with the verbatim MariaDB Business Source License 1.1 text, a per-plugin Licensed Work parameter, Change Date 2030-01-01 converting to AGPL v3.0 (per version, with the canonical 4-year backstop), and the usage-reporting addendum as additional terms. `package.json` carries SPDX `BUSL-1.1`; `@license` source headers updated. No product change.
 - **1.0.0, 2026-10-07 - Initial release**: Sign in with an LDAP or Active Directory username and password on the normal login form. Presets fill in the search filter and attribute mapping. The directory decides who may still sign in. Linked accounts cannot set a local password. Requires jPulse >= 2.0.11. Checked against a public OpenLDAP server for first login, linking an existing account, throttle, the managed-password panels, break-glass, MFA, and admins-only local login. Active Directory and LDAPS were not exercised.
